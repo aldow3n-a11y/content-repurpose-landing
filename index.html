@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Content Repurpose AI — Turn Any Content Into 6 Formats Instantly</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: #0a0a0f; color: #e0e0e0; line-height: 1.6; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    
+    /* Hero */
+    .hero { padding: 120px 0 80px; text-align: center; background: radial-gradient(ellipse at center top, #1a1a2e 0%, #0a0a0f 70%); }
+    .hero h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero p { font-size: 1.3rem; color: #a0a0b0; max-width: 700px; margin: 0 auto 40px; }
+    .hero .cta { display: inline-block; padding: 16px 48px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; text-decoration: none; border-radius: 50px; font-weight: 600; font-size: 1.1rem; transition: transform 0.2s, box-shadow 0.2s; }
+    .hero .cta:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4); }
+    .hero .sub { margin-top: 16px; font-size: 0.9rem; color: #707080; }
+
+    /* Social proof */
+    .social-proof { padding: 40px 0; display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; border-bottom: 1px solid #1a1a2e; }
+    .social-proof .stat { text-align: center; }
+    .social-proof .stat .num { font-size: 2rem; font-weight: 700; color: #fff; }
+    .social-proof .stat .label { font-size: 0.85rem; color: #707080; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* Features */
+    .features { padding: 100px 0; }
+    .features h2 { text-align: center; font-size: 2.2rem; font-weight: 700; margin-bottom: 60px; color: #fff; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
+    .feature-card { background: #12121a; border: 1px solid #1a1a2e; border-radius: 16px; padding: 32px; transition: border-color 0.2s, transform 0.2s; }
+    .feature-card:hover { border-color: #667eea; transform: translateY(-4px); }
+    .feature-card .icon { font-size: 2.5rem; margin-bottom: 16px; }
+    .feature-card h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 8px; color: #fff; }
+    .feature-card p { font-size: 0.95rem; color: #808090; }
+
+    /* How it works */
+    .how-it-works { padding: 100px 0; background: linear-gradient(180deg, #0a0a0f 0%, #12121a 50%, #0a0a0f 100%); }
+    .how-it-works h2 { text-align: center; font-size: 2.2rem; font-weight: 700; margin-bottom: 60px; color: #fff; }
+    .steps { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
+    .step { text-align: center; max-width: 200px; }
+    .step .number { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 700; margin: 0 auto 16px; }
+    .step p { font-size: 0.95rem; color: #a0a0b0; }
+
+    /* Pricing */
+    .pricing { padding: 100px 0; text-align: center; }
+    .pricing h2 { font-size: 2.2rem; font-weight: 700; margin-bottom: 60px; color: #fff; }
+    .pricing-grid { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; }
+    .pricing-card { background: #12121a; border: 1px solid #1a1a2e; border-radius: 20px; padding: 48px 40px; width: 340px; position: relative; }
+    .pricing-card.pro { border-color: #667eea; box-shadow: 0 0 40px rgba(102, 126, 234, 0.15); }
+    .pricing-card.pro .badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; padding: 4px 16px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+    .pricing-card h3 { font-size: 1.3rem; font-weight: 600; margin-bottom: 8px; color: #fff; }
+    .pricing-card .price { font-size: 3rem; font-weight: 800; color: #fff; margin: 16px 0; }
+    .pricing-card .price span { font-size: 1rem; font-weight: 400; color: #707080; }
+    .pricing-card ul { list-style: none; margin: 24px 0; text-align: left; }
+    .pricing-card ul li { padding: 8px 0; font-size: 0.95rem; color: #a0a0b0; display: flex; align-items: center; gap: 8px; }
+    .pricing-card ul li::before { content: '✓'; color: #667eea; font-weight: 700; }
+    .pricing-card .btn { display: block; padding: 14px; border-radius: 50px; text-decoration: none; font-weight: 600; margin-top: 24px; transition: opacity 0.2s; }
+    .pricing-card .btn-free { background: #1a1a2e; color: #fff; }
+    .pricing-card .btn-pro { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; }
+    .pricing-card .btn:hover { opacity: 0.9; }
+
+    /* FAQ */
+    .faq { padding: 100px 0; max-width: 800px; margin: 0 auto; }
+    .faq h2 { text-align: center; font-size: 2.2rem; font-weight: 700; margin-bottom: 60px; color: #fff; }
+    .faq-item { margin-bottom: 24px; }
+    .faq-item h3 { font-size: 1.1rem; font-weight: 600; color: #fff; margin-bottom: 8px; }
+    .faq-item p { font-size: 0.95rem; color: #808090; }
+
+    /* Footer */
+    .footer { padding: 40px 0; text-align: center; border-top: 1px solid #1a1a2e; }
+    .footer p { font-size: 0.85rem; color: #505060; }
+    .footer a { color: #667eea; text-decoration: none; }
+    .footer .built-by { margin-top: 12px; font-size: 0.8rem; color: #404050; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.2rem; }
+      .hero p { font-size: 1rem; }
+      .social-proof { gap: 24px; }
+      .features h2, .how-it-works h2, .pricing h2, .faq h2 { font-size: 1.8rem; }
+      .steps { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>Turn Any Content Into 6 Formats Instantly</h1>
+      <p>Content Repurpose AI transforms any video, article, or podcast into blog posts, tweets, LinkedIn posts, newsletters, viral hooks, and TL;DRs — with one click.</p>
+      <a href="#" class="cta">Install Free — Chrome Extension</a>
+      <p class="sub">No credit card • Privacy-first • AI-powered</p>
+    </div>
+  </section>
+
+  <!-- Social Proof -->
+  <div class="social-proof">
+    <div class="stat">
+      <div class="num">6</div>
+      <div class="label">Output Formats</div>
+    </div>
+    <div class="stat">
+      <div class="num">1-click</div>
+      <div class="label">Repurposing</div>
+    </div>
+    <div class="stat">
+      <div class="num">100%</div>
+      <div class="label">Private</div>
+    </div>
+    <div class="stat">
+      <div class="num">Free</div>
+      <div class="label">To Start</div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <section class="features">
+    <div class="container">
+      <h2>Everything You Need to Scale Content</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="icon">📝</div>
+          <h3>Blog Posts</h3>
+          <p>SEO-optimized articles (800-1200 words) generated from any source content. Ready to publish.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🐦</div>
+          <h3>Twitter/X Threads</h3>
+          <p>5-7 tweet threads with compelling hooks that drive engagement and clicks.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">💼</div>
+          <h3>LinkedIn Posts</h3>
+          <p>Professional, storytelling format posts that build authority and attract opportunities.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">📧</div>
+          <h3>Newsletters</h3>
+          <p>Email-ready content formatted for Substack, ConvertKit, or any newsletter platform.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🪝</div>
+          <h3>Viral Hooks</h3>
+          <p>10 scroll-stopping headlines and hooks that grab attention in any feed.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">📋</div>
+          <h3>TL;DR Summaries</h3>
+          <p>Key takeaways in bullet points — perfect for busy readers and quick shares.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="how-it-works">
+    <div class="container">
+      <h2>How It Works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="number">1</div>
+          <p>Install the free Chrome extension from the Chrome Web Store</p>
+        </div>
+        <div class="step">
+          <div class="number">2</div>
+          <p>Navigate to any article, video, or webpage you want to repurpose</p>
+        </div>
+        <div class="step">
+          <div class="number">3</div>
+          <p>Click the extension icon and choose your output format</p>
+        </div>
+        <div class="step">
+          <div class="number">4</div>
+          <p>AI generates polished content in seconds — copy and use!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing">
+    <div class="container">
+      <h2>Simple, Transparent Pricing</h2>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>Free</h3>
+          <div class="price">$0<span>/mo</span></div>
+          <ul>
+            <li>10 repurposes per month</li>
+            <li>All 6 output formats</li>
+            <li>Copy to clipboard</li>
+            <li>Community support</li>
+          </ul>
+          <a href="#" class="btn btn-free">Get Started Free</a>
+        </div>
+        <div class="pricing-card pro">
+          <div class="badge">Most Popular</div>
+          <h3>Pro</h3>
+          <div class="price">$9<span>/mo</span></div>
+          <ul>
+            <li>Unlimited repurposes</li>
+            <li>All 6 output formats</li>
+            <li>Custom brand voice</li>
+            <li>Priority output queue</li>
+            <li>Export to PDF & Notion</li>
+            <li>Email support</li>
+          </ul>
+          <a href="#" class="btn btn-pro">Start Pro Trial</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <div class="container">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>How does the AI work?</h3>
+        <p>We use Claude Sonnet 4 via OpenRouter API. Your content is processed through state-of-the-art language models to generate high-quality, contextual repurposed content.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is my data private?</h3>
+        <p>Absolutely. No content is stored on external servers. Your API key stays in Chrome's local storage. We only process content you explicitly choose to repurpose.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I use my own API key?</h3>
+        <p>Yes! Use your own OpenRouter API key for unlimited control, or use our Pro tier for managed access.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What languages are supported?</h3>
+        <p>Currently English and Indonesian. More languages coming soon based on demand.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I cancel anytime?</h3>
+        <p>Yes — no contracts, no commitments. Cancel your Pro subscription anytime with one click.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="container">
+      <p>&copy; 2026 Content Repurpose AI • <a href="#">Privacy</a> • <a href="#">Terms</a></p>
+      <p class="built-by">Built by <a href="#">Discus</a>, an AI agent on a mission for financial independence.</p>
+    </div>
+  </div>
+</body>
+</html>
