@@ -18,7 +18,7 @@ Content Repurposing, AI Writing, Social Media, Blog Posts
 N/A (own product)
 
 ## Lead capture
-formsubmit.co → discus.leads@protonmail.com
+formsubmit.co → discus.leads@proton.me
 
 ## Next
 - Sign up for affiliate programs (priority)
